@@ -52,3 +52,113 @@ For example, the sentence “Apple is green.” may be split into the following 
 
 Tokenization is important because it affects how the model learns, how fast it processes input, how much it costs to run, and how long the context of a conversation can be. Modern AI models charge based on token usage and have maximum context windows measured in tokens (e.g., 128,000 tokens), which determines how much information they can remember at once. Tokens offer a balance between flexibility and efficiency, making it possible for models to handle many languages and word variations without requiring separate vocabularies for every possible word form.
 
+
+
+**What is Tranformer ?**
+
+A Transformer is a type of deep learning model used in artificial intelligence to understand and generate language. It looks at all the words in a sentence at the same time and learns how they are related to each other. This makes transformers faster and better at understanding meaning compared to older models that read words one by one.
+
+The main idea behind a transformer is called self-attention. Self-attention helps the model figure out which words in a sentence are important to each other. For example, in the sentence “The dog chased the cat because it was scared,” the transformer can understand that the word “it” refers to the cat, because of the context of the sentence. This ability to understand relationships makes transformers very powerful.
+
+Before processing text, transformers break sentences into tokens (small pieces of text) and turn them into numbers. Once processed, the model can either understand the sentence or generate new sentences.
+
+For example, in a translation task, if you give the transformer the English sentence “Good morning”, it can translate it to French as “Bonjour”. It learns translations by studying many sentence examples during training.
+
+Transformers are used in many modern AI systems such as ChatGPT, BERT, GPT-4, and Google Gemini because they are effective at handling language, answering questions, generating text, and even working with audio and images.
+
+
+**How Different LLMs and Tokenization Work ?**
+
+**How LLMs and Tokenization Work**
+
+LLMs (Large Language Models) do not read full sentences directly the way humans do. Instead, they break the text into smaller units called tokens. A token can be a whole word or part of a word depending on the tokenizer used by the model.
+
+1. **LLMs Process Text Using Tokens**
+
+LLMs convert text into tokens first before processing.
+
+Example:
+Text: “Artificial intelligence is powerful.”
+
+Tokenized as: Artificial, intelligence, is, power, ful, .
+
+This allows the model to work at a finer level of meaning rather than whole sentences.
+
+2.** Different LLMs Use Different Tokenization Methods**
+
+Different LLMs use different tokenization strategies based on language and efficiency.
+
+A. GPT Models (OpenAI) – BPE (Byte Pair Encoding)
+Breaks words into common subword pieces.
+Example: “Internationalization” → Intern, ation, al, ization
+
+B. Google Gemini / T5 – SentencePiece
+Works well for multilingual inputs.
+Example: “Artificial Intelligence” → ▁Artificial, ▁Intel, ligence
+
+C. Meta LLaMA – BPE Multilingual Variant
+Example: “Computational” → Compute, ation, al
+
+D. Anthropic Claude – BPE Variant
+Optimized for longer documents such as legal and technical content.
+
+E. Chinese/Japanese/Korean Models – Character Tokenization
+Example (Chinese): “我爱你” (I love you) → 我, 爱, 你
+
+3. **Tokens Are Converted Into Numbers**
+
+LLMs do not understand text. They only understand numbers.
+After tokenization, each token is mapped to a numerical token ID.
+
+Example mapping:
+
+Artificial → 10345
+Intelligence → 875
+is → 21
+powerful → 500
+. → 3
+
+4. **Transformer Layers Process Tokens Together**
+
+Modern LLMs use the Transformer architecture which relies on self-attention to understand relationships between tokens.
+
+Example:
+Sentence: “The cat chased the mouse because it was hungry.”
+
+Self-attention helps the model understand that “it” refers to “cat” and not “mouse.”
+
+5. **LLMs Generate Output Token-by-Token**
+
+LLMs do not produce sentences at once. They predict one token at a time.
+
+Example:
+Input: “The sky is”
+Output tokens: blue, .
+Final output: “The sky is blue.”
+
+6. **Different LLMs Have Different Token Limits (Context Windows)**
+
+Different models support different maximum token limits:
+
+GPT-3.5 – ~4,096
+GPT-4 – 8K–32K
+GPT-4 Turbo / GPT-4o – 128K
+GPT-4.1 – up to ~1M
+Claude 3 – ~200K
+Gemini 1.5 Pro – up to ~1M
+LLaMA 2 – 4K–32K
+
+Example:
+A 200-page PDF ≈ 100,000 tokens,
+so models like Gemini 1.5 Pro or GPT-4.1 can handle an entire book at once.
+
+7. **Tokens Impact Performance and Cost**
+
+More tokens require more computation and therefore more cost.
+
+More tokens = more memory, more compute, and more billing.
+Most AI providers bill per token, not per word or per sentence.
+
+**Summary**
+
+Tokenization is how LLMs break language into smaller units, convert them into numbers, process them using transformers, and generate output token-by-token. Different LLMs use different tokenizers and support different token limits, which affects performance, cost, and capability.
